@@ -676,6 +676,7 @@ function startShow() {
   ev.push({ t: F0 + ENV_AT, f: showEnvelope });
   ev.sort((a, b) => a.t - b.t); evi = 0;
   state = 'playing';
+startAnimation();
 }
 function update(dt) {
   A += dt;
@@ -786,10 +787,46 @@ window.addEventListener('resize', () => {
     render();
   }, 200);
 });
+
 let lastT = 0;
+let animationRunning = false;
+
+function startAnimation() {
+  if (animationRunning) return;
+
+  animationRunning = true;
+  lastT = 0;
+
+  requestAnimationFrame(frame);
+}
+
 function frame(now) {
-  const dt = Math.min(0.05, Math.max(0, (now - lastT) / 1000)); lastT = now;
-  update(dt); render();
+  if (!animationRunning) return;
+
+  const dt = lastT
+    ? Math.min(0.05, Math.max(0, (now - lastT) / 1000))
+    : 0;
+
+  lastT = now;
+
+  update(dt);
+  render();
+
+  // Detener la animación cuando todo haya terminado
+  const finished =
+    state === 'done' &&
+    parts.length === 0 &&
+    rockets.length === 0 &&
+    rings.length === 0 &&
+    spk.length === 0 &&
+    glitters.length === 0 &&
+    !skActive;
+
+  if (finished) {
+    animationRunning = false;
+    return;
+  }
+
   requestAnimationFrame(frame);
 }
 
@@ -801,7 +838,6 @@ if (document.fonts) {
 
 layout();
 initAudio();
-requestAnimationFrame(t => { lastT = t; requestAnimationFrame(frame); });
 startShow();
 
 /* gancho de prueba */
