@@ -448,7 +448,20 @@ function drawText() {
 }
 
 /* ---------- particulas ---------- */
-function addP(x, y, vx, vy, k, g, life, ramp, size, tl) { parts.push({ x, y, vx, vy, k, g, life, age: 0, ramp, size, tl, trail: [], acc: 0 }); }
+function addP(x, y, vx, vy, k, g, life, ramp, size, tl) {
+  // Evitar acumulación excesiva de partículas
+  if (parts.length >= 5000) return;
+
+  parts.push({
+    x, y, vx, vy, k, g, life,
+    age: 0,
+    ramp,
+    size,
+    tl,
+    trail: [],
+    acc: 0
+  });
+}
 function updateParts(dt) {
   for (let i = parts.length - 1; i >= 0; i--) {
     const p = parts[i]; p.age += dt;
