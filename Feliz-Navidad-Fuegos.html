@@ -10,8 +10,7 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Unica+One&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Dongle&family=Style+Script&display=swap');
-/* Concepto: un lienzo pixelado fino a pantalla completa (cielo, saludo, fuegos). Sobre él, solo dos piezas HTML:
-   la carta que se toca para lanzar el fuego final y el pergamino con el mensaje. */
+
 :root {
   color-scheme: dark;
   --night: #000000;
@@ -88,7 +87,7 @@ body { background: var(--night); color: #fff; }
 .txt { position: relative; box-sizing: border-box; width: 100%; max-height: 100%; overflow: auto; padding: 42px 38px 40px; text-align: left; color: var(--ink); }
 .to, .sign { font-family: 'Style Script', cursive; font-weight: 400; color: var(--wine); margin: 0; line-height: 1; }
 .to { font-size: clamp(34px, 9vw, 44px); margin-bottom: 8px; }
-.txt p.b { font-family: 'Dongle', ui-monospace, Menlo, Consolas, monospace; font-weight: 400; font-size: clamp(34px, 9.5vw, 42px); line-height: .82; margin: 0 0 10px; }
+.txt p.b { font-family: 'Dongle', ui-monospace, Menlo, Consolas, monospace; font-weight: 400; font-size: clamp(34px, 9.5vw, 30px); line-height: .25; margin: 0 0 10px; }
 .sign { font-size: clamp(30px, 8vw, 38px); margin-top: 6px; }
 @media (prefers-reduced-motion: reduce) { .env .bob, .card.in, .card.in .paper, .card.in .txt > *, .sp { animation: none; } }
 </style>
@@ -106,10 +105,8 @@ body { background: var(--night); color: #fff; }
       <canvas id="pc"></canvas>
       <!-- EDITA TU MENSAJE AQUÍ -->
       <div class="txt">
-        <p class="to">Para ti,</p>
-        <p class="b">Quiero que sepas que este año fue mejor porque estuviste en él. Gracias por cada risa, por cada locura y por quedarte cuando más hacía falta.</p>
-        <p class="b">Que esta Navidad te devuelva todo lo bonito que regalas sin darte cuenta.</p>
-        <p class="b">Feliz Navidad.</p>
+        <p class="to">"I'm ready! How 'bout you?"</p>
+        <p class="b">Hola cariño, ¡Feliz navidad! Ahora solo puedo decir lo mucho que aprecio la dicha de tenerte en mi vida, anhelando que sea la primera de muchas mas epocas a tu lado, en donde sigamos eligiendonos y creciendo poco a poco como pareja. Gracias, de verdad gracias por tu compañía amor mío, realmente eres una persona extraordinaria que consigue día a día dibujarme una sonrisa incluso con los detalles más pequeños, sin duda alguna has sido de lo más maravilloso que me ha regalado este año. Te amooo !!!</p>
         <p class="sign">Ririi</p>
       </div>
     </div>
