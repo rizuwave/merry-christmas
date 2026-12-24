@@ -678,11 +678,7 @@ function update(dt) {
   flash *= Math.exp(-dt * 8); if (flash < 0.01) flash = 0;
   if (shakeT > 0) { shakeT -= dt; const m = shakeAmp * clamp(shakeT / 0.5, 0, 1); shx = Math.round(rnd(-m, m)); shy = Math.round(rnd(-m, m)); } else { shx = 0; shy = 0; }
   if (state === 'playing') {
-    if (!gateOpen && T >= F0 - 0.3) {
-      /* sin primer toque el navegador no deja sonar: se espera ese toque para que los fuegos no salgan mudos */
-      if (AC && AC.state !== 'running' && !window.__noGate) { elTap.hidden = false; return; }
-      gateOpen = true; elTap.hidden = true;
-    }
+
     T += dt;
     while (evi < ev.length && T >= ev[evi].t) { ev[evi].f(); evi++; }
     updateText(dt); updateRockets(dt);
